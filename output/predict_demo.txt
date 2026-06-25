@@ -1,0 +1,26 @@
+ print("\n【单句实体识别演示】")
+    test_text = "习近平在北京考察中国科学院人工智能研究所"
+    tag_res = predict_sentence(test_text, tokenizer, model, id2label)
+    print("字符+标签结果：")
+    for char, tag in tag_res:
+        print(f"{char}:{tag}", end=" ")
+    print("\n\n提取实体：")
+    entities = extract_entities(tag_res)
+    for ent_type, ent_list in entities.items():
+        print(f"{ent_type}: {ent_list}")
+
+    # ================= 演示：从本地保存目录重新加载模型推理 =================
+    print("\n" + "="*50)
+    print("加载本地保存的模型重新预测示例")
+    reload_tokenizer = BertTokenizer.from_pretrained(SAVE_MODEL_DIR)
+    reload_model = BertForTokenClassification.from_pretrained(SAVE_MODEL_DIR).to(DEVICE)
+    # 读取保存的标签
+    with open(os.path.join(SAVE_MODEL_DIR, "label_map.json"), "r", encoding="utf-8") as f:
+        map_data = json.load(f)
+    reload_id2label = {int(k): v for k, v in map_data["id2label"].items()}
+
+    test_text2 = "张三明天去上海参加阿里巴巴科技峰会"
+    res2 = predict_sentence(test_text2, reload_tokenizer, reload_model, reload_id2label)
+    ent2 = extract_entities(res2)
+    print(f"\n输入文本：{test_text2}")
+    print("识别实体结果：", ent2)

@@ -1,0 +1,23 @@
+# Python缓存
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+venv/
+env/
+.venv/
+
+# 大文件数据&模型
+saved_model/
+data/train.json
+data/validation.json
+*.bin
+*.ckpt
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# IDE配置
+.idea/
+*.iml
